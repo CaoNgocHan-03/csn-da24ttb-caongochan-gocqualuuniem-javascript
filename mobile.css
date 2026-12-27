@@ -1,0 +1,65 @@
+/* ===== TINH CHỈNH CHO ĐIỆN THOẠI (nạp sau style.css) ===== */
+@media (max-width: 680px) {
+
+    /* 1. MENU: chữ to, dễ bấm */
+    .header-main { row-gap: 6px; }
+    .navigation {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2px 14px;
+    }
+    .navigation a,
+    .nav-dropdown-toggle {
+        font-size: 14px;
+        padding: 10px 0;
+        white-space: nowrap;
+    }
+
+    /* Chiều cao các ô trên header */
+    .header-search,
+    .auth-header,
+    .cart-header { height: 42px; }
+
+    /* 2. BANNER */
+    .hero { min-height: 0; padding: 30px 20px 34px; }
+    .hero h1 { font-size: clamp(30px, 9vw, 39px); }
+    .hero-content p { max-width: 100%; font-size: 15px; }
+    .hero-button { font-size: 14px; padding: 13px 26px; }
+
+    /* 3. BỚT KHOẢNG TRẮNG */
+    .page-layout { padding: 20px 14px; gap: 20px; }
+    .section-divider { margin: 28px auto; }
+    #san-pham { scroll-margin-top: 10px; }
+
+    /* 4. SLIDER: sửa lỗi ảnh tràn ra ngoài khung */
+    .intro-section {
+        grid-template-columns: minmax(0, 1fr);
+        margin: 0 0 24px;
+        padding: 12px;
+        gap: 18px;
+    }
+    .intro-section .intro-image.slider {
+        min-width: 0;
+        width: 100%;
+        height: auto;            /* bỏ chiều cao cố định 350px */
+        aspect-ratio: 1 / 1;
+        margin-bottom: 68px;     /* chừa chỗ cho ảnh thu nhỏ */
+    }
+    .intro-image.slider .slider-btn { width: 36px; height: 36px; }
+    .intro-image.slider .slider-btn.prev { left: 8px; }
+    .intro-image.slider .slider-btn.next { right: 8px; }
+    .intro-button { display: flex; justify-content: center; }
+
+    /* 5. Ô nhập chữ 16px để iPhone không tự phóng to */
+    input,
+    select,
+    textarea { font-size: 16px !important; }
+
+    /* 6. NÚT NỔI: gọn hơn, sát mép */
+    .floating-contact-btn,
+    #back-to-top {
+        width: 42px;
+        height: 42px;
+        right: 8px;
+    }
+}

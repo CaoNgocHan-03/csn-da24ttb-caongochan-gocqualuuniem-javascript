@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Góc Quà Lưu Niệm | Gửi trao yêu thương</title>
+
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='15' y='35' width='70' height='52' rx='8' fill='%2370243d'/%3E%3Cpath d='M50 35V87M15 51H85' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M50 35C18 35 22 5 40 13C50 17 50 35 50 35ZM50 35C82 35 78 5 60 13C50 17 50 35 50 35Z' fill='%23c49b68'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+            .detail-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(28, 15, 20, .62);
+        }
+        .detail-overlay.show { display: flex; }
+    <style>
+        #account-delete { margin-top: 16px; text-align: center; }
+        .delete-account-link {
+            border: 0;
+            background: none;
+            color: #8a6a72;
+            font: inherit;
+            font-size: 14px;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        #delete-account-form { margin-top: 10px; display: grid; gap: 8px; text-align: left; }
+        #delete-account-form[hidden] { display: none; }
+        #delete-account-form input { width: 100%; padding: 10px; }
+    </style>
+</head>
+
+<body>
+    
+<!-- HEADER -->
+<header class="header">
+    <div class="header-main">
+
+        <!-- LOGO -->
+        <a href="#trang-chu" class="brand">
+            <div class="brand-icon">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M12 27h40v29H12z"/>
+                    <path d="M32 27v29M12 37h40"/>
+                    <path d="M32 27C8 27 12 7 24 10c7 2 8 17 8 17Z"/>
+                    <path d="M32 27c24 0 20-20 8-17-7 2-8 17-8 17Z"/>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <span class="brand-name">Góc Quà</span>
+                <span class="brand-sub">LƯU NIỆM</span>
+            </div>
+        </a>
+
+        <!-- MENU -->
+<nav class="navigation">
+    <a href="#trang-chu" class="active">Trang chủ</a>
+
+    <!-- QUÀ THEO DỊP - MENU THẢ XUỐNG -->
+    <div class="nav-dropdown">
+        <button
+            type="button"
+            class="nav-dropdown-toggle"
+            aria-expanded="false">
+            Quà theo dịp
+            <span class="dropdown-arrow">⌄</span>
+        </button>
+
+        <div class="nav-dropdown-menu">
+            <button type="button" id="menu-show-all">Tất cả sản phẩm</button>
+            <button type="button" class="gift-guide-btn" data-guide="birthday">
+                <span>Quà sinh nhật</span>
+            </button>
+
+            <button type="button" class="gift-guide-btn" data-guide="anniversary">
+                <span>Quà ngày kỷ niệm</span>
+            </button>
+
+            <button type="button" class="gift-guide-btn" data-guide="thanks">
+                <span>Quà cảm ơn</span>
+            </button>
+
+            <button type="button" class="gift-guide-btn" data-guide="friends">
+                <span>Quà tặng bạn bè</span>
+            </button>
+        </div>
+    </div>
+
+    <a href="#san-pham">Sản phẩm</a>
+    <a href="#gioi-thieu">Giới thiệu</a>
+    <a href="#lien-he">Liên hệ</a>
+</nav>
+
+        <!-- TÌM KIẾM -->
+<form id="header-search-form" class="header-search">
+    <input
+        type="search"
+        id="header-search-input"
+        placeholder="Tìm món quà..."
+        autocomplete="off">
+    <button type="submit" aria-label="Tìm kiếm">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.5"/>
+            <path d="m16 16 4.5 4.5"/>
+        </svg>
+    </button>
+</form>
+        <!-- ĐĂNG NHẬP -->
+        <button class="auth-header" id="open-auth" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
+            </svg>
+            <span id="auth-header-label">Đăng nhập</span>
+        </button>
+        <!-- GIỎ HÀNG -->
+        <button class="cart-header" id="open-cart" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.5L21 8H6"/>
+                <circle cx="10" cy="20" r="1"/>
+                <circle cx="18" cy="20" r="1"/>
+            </svg>
+            <span>Giỏ hàng</span>
+            <span id="cart-count">0</span>
+        </button>
+
+    </div>
+</header>
+
+
+    <!-- BANNER -->
+    <section class="hero" id="trang-chu">
+        <div class="hero-content">
+            <span class="hero-label">GIFT & SOUVENIR COLLECTION</span>
+            <h1>Lưu giữ những điều<br><em>đáng nhớ</em></h1>
+            <p>
+                Những món quà nhỏ mang theo tình cảm lớn,
+                dành tặng người thương và lưu giữ những khoảnh khắc đẹp.
+            </p>
+            <a href="#san-pham" class="hero-button">Khám phá quà tặng</a>
+        </div>
+
+        <div class="hero-gallery" aria-label="Hình ảnh quà tặng">
+            <img src="https://i.pinimg.com/736x/57/bb/2b/57bb2b70b391e8f4d88e6f541a5872e3.jpg" alt="Móc khóa quà tặng">
+            <img src="https://i.pinimg.com/736x/9e/e3/4d/9ee34d566fa4812352e6018aad4dd3d9.jpg" alt="Ly sứ lưu niệm">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Christmas_snowglobe_%28Unsplash%29.jpg" alt="Quả cầu tuyết trang trí">
+            <div class="hero-caption">
+                <span>GIFT WITH LOVE</span>
+                <strong>Made for memories</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN -->
+    <main class="page-layout">
+        <div class="main-content">
+
+            
+
+
+<!-- GIỚI THIỆU -->
+<section class="intro-section" id="gioi-thieu">
+
+<div class="intro-image slider" id="aboutSlider">
+    <img class="slide active" src="./images/anh-gioi-thieu-qua-tang.png" alt="Những hộp quà được gói tinh tế">
+    <img class="slide" src="https://i.pinimg.com/736x/68/1a/71/681a7192ab461736078e13b933beef2f.jpg" alt="Ống nghiệm hoa khô lời nhắn">
+    <img class="slide" src="https://i.pinimg.com/1200x/08/2a/22/082a2218ccb2580a92808a56d2fb642d.jpg" alt="Hộp nhạc gỗ có gương">
+    <img class="slide" src="https://i.pinimg.com/1200x/25/5d/1c/255d1cc81befdc6a8273d505292fa4ff.jpg" alt="Khung ảnh ghép kỷ niệm">
+
+    <button type="button" class="slider-btn prev" aria-label="Ảnh trước">&#10094;</button>
+    <button type="button" class="slider-btn next" aria-label="Ảnh sau">&#10095;</button>
+</div>
+
+    <div class="intro-content">
+
+        <h2>Món quà nhỏ, kỷ niệm lớn</h2>
+
+        <div class="intro-divider"></div>
+
+        <p class="intro-lead">
+            Có những điều thật khó nói thành lời.
+            Một bó hoa, một hộp quà hay món đồ lưu niệm nhỏ
+            đôi khi lại thay chúng ta gửi đi những lời yêu thương,
+            cảm ơn và trân trọng.
+        </p>
+
+        <p>
+            Tại Góc Quà Lưu Niệm, mỗi món quà đều được chọn lựa
+            với mong muốn giúp bạn lưu giữ những khoảnh khắc đẹp
+            và trao gửi tình cảm theo cách riêng.
+        </p>
+        <a href="#san-pham" class="intro-button">Khám phá sản phẩm</a>
+    </div>
+
+</section>
+
+<!-- ĐƯỜNG PHÂN CÁCH -->
+<hr class="section-divider">
+
+<!-- DANH MỤC -->
+<section class="category-section" id="danh-muc">
+    <div class="section-heading">
+        <div>
+            <span class="section-eyebrow">GIFTING INSPIRATION</span>
+            <h2>Danh mục quà tặng</h2>
+        </div>
+    </div>
+
+    <div class="category-grid">
+
+        <button class="category-card" type="button" data-category="personalized">
+            <img src="images/qua-ca-nhan-hoa.png" alt="Khung ảnh kỷ niệm cá nhân hóa">
+            <h3>Quà cá nhân hóa</h3>
+            <p>Mang dấu ấn riêng</p>
+        </button>
+
+        <button class="category-card" type="button" data-category="souvenir">
+            <img src="images/do-luu-niem.png" alt="Bộ tách trà hình vỏ sò">
+            <h3>Đồ lưu niệm</h3>
+            <p>Lưu giữ kỷ niệm</p>
+        </button>
+
+        <button class="category-card" type="button" data-category="decoration">
+            <img src="images/qua-trang-tri.png" alt="Khay trang trí hình vỏ sò">
+            <h3>Quà trang trí</h3>
+            <p>Điểm tô không gian</p>
+        </button>
+
+        <button class="category-card" type="button" data-category="memory">
+            <img src="images/qua-ky-niem.png" alt="Lọ giấy nhắn gửi yêu thương">
+            <h3>Quà kỷ niệm</h3>
+            <p>Trao gửi yêu thương</p>
+        </button>
+
+    </div>
+</section>
+
+<!-- ĐƯỜNG PHÂN CÁCH -->
+<hr class="section-divider">
+
+<!-- SẢN PHẨM -->
+<section class="product-section" id="san-pham">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">OUR SPECIAL COLLECTION</span>
+                        <h2>Sản phẩm nổi bật</h2>
+                        <p class="section-description">
+                            Những món quà lưu niệm được chọn lọc dành cho bạn.
+                        </p>
+                    </div>
+                    <span class="product-count" id="product-count">Đang tải...</span>
+                </div>
+
+                
+<div class="product-toolbar">
+
+    <div class="product-toolbar-label">
+        <span class="toolbar-icon">☷</span>
+        <span>LỌC SẢN PHẨM</span>
+    </div>
+
+    <div class="product-toolbar-controls">
+
+        <div class="filter-group">
+            <label for="price-filter">Khoảng giá</label>
+            <select id="price-filter">
+                <option value="all">Tất cả mức giá</option>
+                <option value="under-100">Dưới 100.000đ</option>
+                <option value="100-300">100.000đ – 300.000đ</option>
+                <option value="300-500">300.000đ – 500.000đ</option>
+                <option value="over-500">Trên 500.000đ</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="sort-products">Sắp xếp</label>
+            <select id="sort-products">
+                <option value="default">Mặc định</option>
+                <option value="price-asc">Giá thấp đến cao</option>
+                <option value="price-desc">Giá cao đến thấp</option>
+                <option value="name-asc">Tên A – Z</option>
+                <option value="name-desc">Tên Z – A</option>
+            </select>
+        </div>
+
+        <button type="button" id="reset-product-filters">
+            Xóa lọc
+        </button>
+
+    </div>
+</div>
+
+<div class="product-actions">
+    <button type="button" id="show-all-products">
+        Xem tất cả sản phẩm
+    </button>
+</div>
+
+
+<div class="product-grid" id="product-grid" aria-live="polite"></div>
+            </section>
+
+            
+        </div>
+
+        
+    </main>
+
+  
+<!-- THÔNG TIN LIÊN HỆ -->
+<section class="compact-contact" id="lien-he">
+  <div class="lh-wrap">
+    <h3>Ghé Góc Quà nhé!</h3>
+    <p class="lh-sub">Chúng tôi luôn sẵn sàng giúp bạn chọn món quà ưng ý.</p>
+
+    <div class="lh-grid">
+      <a class="lh-card" href="tel:0388941249">
+        <svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>
+        <strong>Điện thoại</strong>
+        <span>0388 941 249</span>
+      </a>
+      <a class="lh-card" href="mailto:tranhtranh31@gmail.com">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <strong>Email</strong>
+        <span>tranhtranh31@gmail.com</span>
+      </a>
+      <div class="lh-card">
+        <svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <strong>Địa chỉ</strong>
+        <span>Số 256, Điện Biên Phủ, tỉnh Vĩnh Long</span>
+      </div>
+      <div class="lh-card">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <strong>Giờ mở cửa</strong>
+        <span>07:00 – 21:00<br>Thứ Hai – Chủ Nhật</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- NÚT LIÊN HỆ NỔI -->
+<button type="button" class="floating-contact-btn"
+        id="open-contact-modal">
+    <span>✉</span>
+    Gửi lời nhắn
+</button>
+
+<!-- CỬA SỔ GỬI LỜI NHẮN -->
+<div class="contact-modal" id="contact-modal"
+     aria-hidden="true">
+    <div class="contact-modal-overlay" id="close-contact-overlay"></div>
+
+    <div class="contact-modal-content" role="dialog"
+         aria-modal="true" aria-labelledby="contact-modal-title">
+
+        <button type="button" class="contact-modal-close"
+                id="close-contact-modal" aria-label="Đóng">
+            ×
+        </button>
+
+        <span class="contact-eyebrow">WE ARE HERE TO HELP</span>
+        <h2 id="contact-modal-title">Gửi lời nhắn cho chúng tôi</h2>
+        <p>Hãy để lại thông tin, chúng tôi rất vui được hỗ trợ bạn.</p>
+
+        <form class="contact-form" id="floating-contact-form">
+            <label for="modal-contact-name">Họ và tên</label>
+            <input type="text" id="modal-contact-name"
+                   placeholder="Nhập họ và tên" required>
+
+            <label for="modal-contact-email">Email</label>
+            <input type="email" id="modal-contact-email"
+                   placeholder="Nhập địa chỉ email" required>
+
+            <label for="modal-contact-message">Nội dung lời nhắn</label>
+            <textarea id="modal-contact-message" rows="4"
+                      placeholder="Nhập lời nhắn của bạn"
+                      required></textarea>
+
+            <button type="submit">Gửi lời nhắn</button>
+        </form>
+    </div>
+</div>
+
+<!-- FOOTER CỐ ĐỊNH -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-project">
+            <strong>Đồ án Thực tập Cơ sở ngành</strong>
+            <span>Lập trình front-end cho website bán quà lưu niệm dựa trên mô hình dữ liệu Client-side và ES6 Modules</span>
+            <small>Sinh viên thực hiện: Cao Ngọc Hân - 110124053 - DA24TTB</small>
+            <small>Giảng viên hướng dẫn: ThS. Phạm Thị Trúc Mai</small>
+        </div>
+    </div>
+</footer>
+
+
+    <!-- CHI TIẾT SẢN PHẨM -->
+    <div class="detail-overlay" id="detail-overlay" aria-hidden="true">
+        <div class="detail-content" role="dialog" aria-modal="true" aria-labelledby="detail-name">
+            <button class="detail-close" id="detail-close" type="button" aria-label="Đóng">×</button>
+            <img id="detail-image" src="" alt="Ảnh sản phẩm">
+            <div class="detail-info">
+                <span class="product-type" id="detail-type"></span>
+                <h2 id="detail-name"></h2>
+                <p id="detail-description"></p>
+                <strong id="detail-price"></strong>
+
+                <div class="quantity-control">
+                    <button type="button" id="detail-minus" aria-label="Giảm số lượng">−</button>
+                    <span id="detail-quantity">1</span>
+                    <button type="button" id="detail-plus" aria-label="Tăng số lượng">+</button>
+                </div>
+
+                <button class="primary-action" id="detail-add-cart" type="button">
+                    Thêm vào giỏ hàng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
+<!-- GIỎ HÀNG -->
+<div class="cart-overlay" id="cart-overlay" aria-hidden="true">
+    <section class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+
+    <!-- PHẦN ĐẦU GIỎ HÀNG -->
+    <div class="cart-panel-header">
+        <h2 id="cart-title">Giỏ hàng</h2>
+
+        <button class="detail-close" id="cart-close"
+            type="button" aria-label="Đóng">×</button>
+    </div>
+
+    <!-- DANH SÁCH SẢN PHẨM -->
+    <div id="cart-items" class="cart-items"></div>
+
+        <!-- PHẦN CUỐI GIỎ HÀNG -->
+    <div class="cart-footer">
+
+        <!-- ƯU ĐÃI PHÍ SHIP -->
+        <div id="ship-promo" class="ship-promo">
+            <p id="ship-text"></p>
+            <div class="ship-bar"><div id="ship-fill"></div></div>
+            <div class="ship-marks">
+    <span class="mark-first">Ship 15k<br>200.000đ</span>
+    <span class="mark-last">Miễn phí ship<br>350.000đ</span>
+</div>
+            <button type="button" id="continue-shopping" class="continue-shopping">
+                Tiếp tục mua sắm →
+            </button>
+        </div>
+
+        <div class="cart-total">
+            <span>Tạm tính</span>
+            <strong id="cart-total">0đ</strong>
+        </div>
+
+        <button class="primary-action" id="checkout-button" type="button">
+            Tiến hành đặt hàng
+        </button>
+
+        <p class="cart-note">
+            Chưa bao gồm phí vận chuyển.
+        </p>
+
+    </div>
+
+</section>
+</div>
+
+
+<!-- MÀN HÌNH ĐẶT HÀNG THÀNH CÔNG -->
+<div class="success-overlay" id="success-overlay" aria-hidden="true">
+    <section class="success-panel">
+        <div class="success-icon">✓</div>
+
+        <h2>Đặt hàng thành công!</h2>
+
+        <p>Cảm ơn bạn đã lựa chọn Góc Quà Lưu Niệm.</p>
+
+        <div id="success-details"></div>
+
+        <button class="primary-action" id="success-close" type="button">
+            Tiếp tục mua sắm
+        </button>
+    </section>
+</div>
+
+
+<!-- THÔNG TIN NHẬN HÀNG -->
+<div class="checkout-overlay" id="checkout-overlay" aria-hidden="true">
+    <section class="checkout-panel" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+
+                <div class="checkout-header">
+            <button class="detail-close" id="checkout-close" type="button" aria-label="Đóng">×</button>
+
+            <h2 id="checkout-title">Thông tin nhận hàng</h2>
+
+            <p class="checkout-description">
+                Vui lòng điền đầy đủ thông tin để chúng tôi chuẩn bị đơn hàng cho bạn.
+            </p>
+        </div>
+
+        <form id="checkout-form">
+
+            <div class="checkout-field">
+                <label for="customer-name">Họ và tên người nhận *</label>
+                <input
+                    type="text"
+                    id="customer-name"
+                    placeholder="Nhập họ và tên"
+                    required>
+            </div>
+
+            <div class="checkout-field">
+                <label for="customer-phone">Số điện thoại *</label>
+                <input
+                    type="tel"
+                    id="customer-phone"
+                    placeholder="Nhập số điện thoại"
+                    pattern="[0-9]{10,11}"
+                    required>
+            </div>
+
+            <div class="checkout-field">
+                <label for="customer-city">Tỉnh / Thành phố *</label>
+                <input
+                    type="text"
+                    id="customer-city"
+                    placeholder="Nhập tỉnh hoặc thành phố"
+                    required>
+            </div>
+
+            <div class="checkout-field">
+                <label for="customer-address">Địa chỉ nhận hàng *</label>
+                <input
+                    type="text"
+                    id="customer-address"
+                    placeholder="Số nhà, tên đường, phường/xã..."
+                    required>
+            </div>
+
+            <div class="checkout-field">
+                <label for="customer-note">Ghi chú đơn hàng</label>
+                <textarea
+                    id="customer-note"
+                    rows="3"
+                    placeholder="Ghi chú thêm nếu có..."></textarea>
+            </div>
+
+            
+<!-- PHƯƠNG THỨC VẬN CHUYỂN -->
+<div class="checkout-shipping">
+    <h3>Phương thức vận chuyển</h3>
+
+    <label class="payment-option">
+        <input type="radio" name="shipping-method" value="standard" checked>
+        <span>
+            <strong>Giao hàng tiêu chuẩn</strong>
+            <small>Phí ship tự động tính theo giá trị đơn hàng</small>
+        </span>
+    </label>
+</div>
+
+<!-- PHƯƠNG THỨC THANH TOÁN -->
+<div class="checkout-payment">
+    <h3>Phương thức thanh toán</h3>
+
+    <label class="payment-option">
+        <input type="radio" name="payment-method" value="cod" checked>
+        <span>
+            <strong>Thanh toán khi nhận hàng (COD)</strong>
+            <small>Thanh toán bằng tiền mặt khi nhận quà</small>
+        </span>
+    </label>
+    </div> 
+
+<!-- TỔNG KẾT ĐƠN HÀNG -->
+<div class="checkout-summary">
+    <h3>Chi tiết thanh toán</h3>
+
+    <div id="checkout-items"></div>
+
+    <div class="checkout-total">
+        <span>Tạm tính</span>
+        <strong id="checkout-subtotal">0đ</strong>
+    </div>
+
+    <div class="checkout-total">
+        <span>Phí vận chuyển</span>
+        <strong id="checkout-shipping-fee">0đ</strong>
+    </div>
+
+    <div class="checkout-total final-total">
+        <strong>Tổng thanh toán</strong>
+        <strong id="checkout-total">0đ</strong>
+    </div>
+</div>
+
+<button class="primary-action" type="submit">
+    Xác nhận đặt hàng
+</button>
+
+<button class="checkout-back" id="checkout-back" type="button">
+    Quay lại giỏ hàng
+</button>
+
+</form>
+
+
+    </section>
+</div>
+<!-- CỬA SỔ ĐĂNG NHẬP / ĐĂNG KÝ -->
+<div class="auth-overlay" id="auth-overlay" aria-hidden="true">
+    <section class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <button class="detail-close" id="auth-close" type="button" aria-label="Đóng">×</button>
+
+        <!-- Đăng nhập -->
+        <div id="auth-login-view">
+            <h2 id="auth-title">Đăng nhập</h2>
+            <p class="auth-sub">Đăng nhập để đặt hàng và theo dõi đơn của bạn.</p>
+
+            <form id="login-form" novalidate>
+                <label for="login-email">Email</label>
+                <input type="email" id="login-email" autocomplete="username">
+                <small class="auth-error" id="login-email-error"></small>
+
+                <label for="login-password">Mật khẩu</label>
+                <input type="password" id="login-password" autocomplete="current-password">
+                <small class="auth-error" id="login-password-error"></small>
+
+                <p class="auth-error auth-form-error" id="login-form-error"></p>
+
+                <button class="primary-action" type="submit">Đăng nhập</button>
+            </form>
+
+            <p class="auth-switch">
+                Chưa có tài khoản?
+                <button type="button" id="go-register">Đăng ký</button>
+            </p>
+        </div>
+
+        <!-- Đăng ký -->
+        <div id="auth-register-view" hidden>
+            <h2>Đăng ký tài khoản</h2>
+            <p class="auth-sub">Tạo tài khoản để mua sắm và theo dõi đơn hàng.</p>
+
+            <form id="register-form" novalidate>
+                <label for="register-name">Họ và tên</label>
+                <input type="text" id="register-name" autocomplete="name">
+                <small class="auth-error" id="register-name-error"></small>
+
+                <label for="register-phone">Số điện thoại</label>
+                <input type="tel" id="register-phone" autocomplete="tel">
+                <small class="auth-error" id="register-phone-error"></small>
+
+                <label for="register-email">Email</label>
+                <input type="email" id="register-email" autocomplete="email">
+                <small class="auth-error" id="register-email-error"></small>
+
+                <label for="register-password">Mật khẩu</label>
+                <input type="password" id="register-password" autocomplete="new-password">
+                <small class="auth-error" id="register-password-error"></small>
+
+                <label for="register-confirm">Nhập lại mật khẩu</label>
+                <input type="password" id="register-confirm" autocomplete="new-password">
+                <small class="auth-error" id="register-confirm-error"></small>
+
+                <button class="primary-action" type="submit">Đăng ký</button>
+            </form>
+
+            <p class="auth-switch">
+                Đã có tài khoản?
+                <button type="button" id="go-login">Đăng nhập</button>
+            </p>
+        </div>
+
+                <!-- Tài khoản đang đăng nhập -->
+                <!-- Tài khoản đang đăng nhập -->
+        <div id="auth-account-view" hidden>
+            <h2>Tài khoản của bạn</h2>
+
+            <div class="account-scroll">
+                <div class="account-info">
+                    <p><span>Họ và tên</span><strong id="account-name"></strong></p>
+                    <p><span>Email</span><strong id="account-email"></strong></p>
+                    <p><span>Điện thoại</span><strong id="account-phone"></strong></p>
+                    <p><span>Vai trò</span><strong id="account-role"></strong></p>
+                </div>
+
+                <a class="primary-action account-admin-link" id="account-admin-link"
+                   href="./admin.html" hidden>Vào trang quản trị</a>
+
+                <button class="checkout-back" id="account-orders-toggle" type="button">
+                    Đơn hàng của tôi
+                </button>
+                <div id="account-orders" hidden></div>
+
+                <!-- XÓA TÀI KHOẢN (chỉ dành cho khách hàng) -->
+                <div id="account-delete">
+                    <button type="button" class="delete-account-link" id="delete-account-toggle">
+                        Xóa tài khoản
+                    </button>
+
+                    <form id="delete-account-form" novalidate hidden>
+                        <p>Tài khoản sẽ bị xóa vĩnh viễn. Nhập mật khẩu để xác nhận.</p>
+                        <input type="password" id="delete-password"
+                            placeholder="Mật khẩu" autocomplete="current-password">
+                        <small class="auth-error" id="delete-password-error"></small>
+                        <button type="submit" class="checkout-back">Xác nhận xóa</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="account-footer">
+                <button class="checkout-back" id="account-logout" type="button">
+                    Đăng xuất
+                </button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<button type="button" id="back-to-top" aria-label="Lên đầu trang" hidden>↑</button>
+
+<script>
+    const topButton = document.querySelector("#back-to-top");
+
+    window.addEventListener("scroll", () => {
+        topButton.hidden = window.scrollY < 400;
+    });
+
+    topButton.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+</script>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

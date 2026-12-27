@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản trị - Góc Quà Lưu Niệm</title>
+    <link rel="stylesheet" href="./admin.css">
+
+    <style>
+        /* Ẩn trang cho đến khi kiểm tra quyền xong */
+        html.admin-locked body {
+            display: none;
+        }
+
+        /* Nút thêm, sửa, ngừng bán */
+        .btn {
+            padding: 7px 12px;
+            border: 1px solid #70243d;
+            border-radius: 6px;
+            background: white;
+            color: #70243d;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn:hover { background: #f9eef0; }
+        .btn-primary, .btn-primary:hover { background: #70243d; color: white; }
+        .row-actions { display: flex; gap: 6px; }
+        tr.stopped td:not(:last-child) { opacity: 0.5; }
+
+        /* Khung nhập thông tin sản phẩm */
+        #product-dialog {
+            width: min(480px, 92vw);
+            border: 0;
+            border-radius: 14px;
+            padding: 24px;
+            margin: auto; /* đặt khung ở giữa màn hình */
+        }
+        #product-form textarea { resize: none; }
+        #product-form small { color: #7a6a70; }
+        #product-dialog::backdrop { background: rgba(40, 10, 20, 0.5); }
+        #product-form { display: grid; gap: 12px; }
+        #product-form h3 { margin: 0; color: #4f192e; }
+        #product-form label { display: grid; gap: 4px; font-size: 14px; }
+        #product-form input, #product-form select, #product-form textarea {
+            padding: 9px;
+            border: 1px solid #eadfe2;
+            border-radius: 6px;
+            font: inherit;
+        }
+        /* Ô tìm kiếm và ảnh sản phẩm */
+        .product-tools { display: flex; gap: 10px; flex-wrap: wrap; }
+        #product-search {
+            width: 260px;
+            padding: 8px 12px;
+            border: 1px solid #b98a99;
+            border-radius: 6px;
+            font: inherit;
+        }
+        /* Nút sắp xếp ở tiêu đề cột */
+        .sort-btn {
+            padding: 0;
+            border: 0;
+            background: none;
+            color: inherit;
+            font: inherit;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .sort-btn span { opacity: 0.45; }
+        .sort-btn.active span { opacity: 1; }
+        .product-cell { display: flex; align-items: center; gap: 12px; }
+        .product-cell img {
+            width: 44px;
+            height: 44px;
+            flex: none;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* Báo cáo doanh thu */
+        .chart-toggle { display: flex; gap: 8px; }
+        .chart-toggle .active { background: #70243d; color: white; }
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 18px;
+            height: 260px;
+            padding-top: 10px;
+            overflow-x: auto;
+        }
+        .bar-column {
+            flex: 1 0 74px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+        }
+        .bar {
+            width: 100%;
+            max-width: 46px;
+            background: #70243d;
+            border-radius: 6px 6px 0 0;
+        }
+        .report-title { margin: 28px 0 10px; color: #4f192e; }
+
+        /* Thanh chuyển mục và phân trang */
+        .admin-tabs {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            padding: 10px 0;
+            margin-bottom: 20px;
+            background: #f9f6f7;
+            border-bottom: 1px solid #eadfe2;
+        }
+        .admin-tabs button {
+            padding: 9px 18px;
+            border: 0;
+            border-radius: 20px;
+            background: none;
+            color: #4f192e;
+            font: inherit;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .admin-tabs button.active { background: #70243d; color: white; }
+        .tab-hidden { display: none !important; }
+        .pager {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .pager[hidden] { display: none; }
+        .pager .btn:disabled { opacity: 0.4; cursor: default; }
+
+        /* Lọc đơn hàng theo trạng thái */
+        .order-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+        .order-filters .active { background: #70243d; color: white; }
+
+        .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    </style>
+    <script>
+        document.documentElement.classList.add("admin-locked");
+    </script>
+    <script type="module" src="./js/admin-guard.js"></script>
+</head>
+<body>
+
+    <header class="admin-header">
+        <div class="admin-brand">
+            <span>♡</span>
+            <div>
+                <h1>Góc Quà Lưu Niệm</h1>
+                <p>TRANG QUẢN TRỊ</p>
+            </div>
+        </div>
+
+        <div class="admin-header-actions">
+            <div class="bell-wrap">
+    <button type="button" class="bell-btn" id="bell-btn" aria-label="Thông báo">
+        <svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 8H4c0-1 2-2 2-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+        <span class="bell-count" id="bell-count" hidden></span>
+    </button>
+    <div class="bell-panel" id="bell-panel" hidden>
+        <h3>Thông báo</h3>
+        <div id="bell-list"></div>
+    </div>
+</div>
+            <a href="./index.html" class="back-home">← Về cửa hàng</a>
+            <button type="button" class="back-home" id="admin-logout">Đăng xuất</button>
+        </div>
+    </header>
+
+    <main class="admin-container">
+
+        <nav class="admin-tabs" aria-label="Mục quản trị">
+            <button type="button" class="active" data-open="overview">Tổng quan</button>
+            <button type="button" data-open="products">Sản phẩm</button>
+            <button type="button" data-open="orders">Đơn hàng</button>
+            <button type="button" data-open="customers">Khách hàng</button>
+            <button type="button" data-open="messages">Lời nhắn</button>
+            <button type="button" data-open="reviews">Đánh giá</button>
+        </nav>
+
+        <section data-tab="overview" class="admin-heading">
+            <div>
+                <span>ADMINISTRATION</span>
+                <h2>Tổng quan cửa hàng</h2>
+                <p>Quản lý sản phẩm, tồn kho và đơn hàng.</p>
+            </div>
+        </section>
+
+        <!-- THỐNG KÊ -->
+        <section data-tab="overview" class="admin-stats">
+
+            <article class="stat-card">
+                <span>Tổng sản phẩm</span>
+                <strong id="total-products">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Tổng tồn kho</span>
+                <strong id="total-stock">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Tổng đã bán</span>
+                <strong id="total-sold">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Tổng đơn hàng</span>
+                <strong id="total-orders">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Doanh thu</span>
+                <strong id="total-revenue">0đ</strong>
+            </article>
+
+        </section>
+
+        <!-- BÁO CÁO DOANH THU -->
+        <section data-tab="overview" class="admin-section">
+            <div class="section-heading">
+                <div>
+                    <span>SALES REPORT</span>
+                    <h2>Thống kê doanh thu</h2>
+                </div>
+                <div class="chart-toggle">
+                    <button type="button" class="btn active" data-period="day">Theo ngày</button>
+                    <button type="button" class="btn" data-period="month">Theo tháng</button>
+                </div>
+            </div>
+
+            <div class="bar-chart" id="revenue-chart"></div>
+
+            <h3 class="report-title">Top 5 sản phẩm bán chạy</h3>
+            <div class="admin-table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>Hạng</th><th>Sản phẩm</th><th>Số lượng bán</th><th>Tiền hàng</th></tr>
+                    </thead>
+                    <tbody id="best-seller-list"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- KHÁCH HÀNG -->
+        <section data-tab="customers" class="admin-section">
+            <div class="section-heading">
+                <div>
+                    <span>CUSTOMERS</span>
+                    <h2>Khách hàng đã đăng ký</h2>
+                </div>
+            </div>
+            <div class="admin-table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>Họ tên</th><th>Email</th><th>Số điện thoại</th><th>Số đơn</th><th>Tổng chi tiêu</th></tr>
+                    </thead>
+                    <tbody id="customer-list"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- QUẢN LÝ SẢN PHẨM -->
+        <section data-tab="products" class="admin-section">
+            <div class="section-heading">
+                <div>
+                    <span>PRODUCT MANAGEMENT</span>
+                    <h2>Quản lý sản phẩm và tồn kho</h2>
+                </div>
+                <div class="product-tools">
+                    <input type="search" id="product-search"
+                        placeholder="Tìm theo mã hoặc tên..." aria-label="Tìm sản phẩm">
+                    <button type="button" class="btn btn-primary" id="add-product">+ Thêm sản phẩm</button>
+                </div>
+            </div>
+
+            <div class="admin-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><button type="button" class="sort-btn" data-sort="id">Mã SP <span>↕</span></button></th>
+                            <th><button type="button" class="sort-btn" data-sort="name">Sản phẩm <span>↕</span></button></th>
+                            <th><button type="button" class="sort-btn" data-sort="price">Giá bán <span>↕</span></button></th>
+                            <th><button type="button" class="sort-btn" data-sort="stock">Tồn kho <span>↕</span></button></th>
+                            <th><button type="button" class="sort-btn" data-sort="sold">Đã bán <span>↕</span></button></th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="inventory-list">
+                        <tr>
+                            <td colspan="7">Đang tải dữ liệu...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- QUẢN LÝ ĐƠN HÀNG -->
+        <section data-tab="orders" class="admin-section">
+            <div class="section-heading">
+                <div>
+                    <span>ORDER MANAGEMENT</span>
+                    <h2>Quản lý đơn hàng</h2>
+                </div>
+                <div class="order-filters">
+                    <button type="button" class="btn active" data-filter="all">Tất cả</button>
+                    <button type="button" class="btn" data-filter="pending">Chờ xác nhận</button>
+                    <button type="button" class="btn" data-filter="processing">Đang xử lý</button>
+                    <button type="button" class="btn" data-filter="delivered">Đã giao</button>
+                    <button type="button" class="btn" data-filter="cancelled">Đã hủy</button>
+                </div>
+            </div>
+
+            <div class="admin-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã đơn</th>
+                            <th>Khách hàng</th>
+                            <th>Số điện thoại</th>
+                            <th>Ngày đặt</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="order-list">
+                        <tr>
+                            <td colspan="6">Chưa có đơn hàng.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <!-- LỜI NHẮN CỦA KHÁCH -->
+        <section data-tab="messages" class="admin-section">
+            <div class="section-heading">
+                <div>
+                    <span>CUSTOMER MESSAGES</span>
+                    <h2>
+                        Lời nhắn của khách
+                        <span class="badge-new" id="message-badge" hidden></span>
+                    </h2>
+                </div>
+            </div>
+
+            <div class="message-list" id="message-list"></div>
+        </section>
+
+        <!-- ĐÁNH GIÁ CỦA KHÁCH -->
+        <section data-tab="reviews" class="admin-section">
+            <div class="section-heading">
+                <div>
+                    <span>CUSTOMER REVIEWS</span>
+                    <h2>Đánh giá của khách hàng</h2>
+                </div>
+            </div>
+            <div class="admin-table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>Sản phẩm</th><th>Khách hàng</th><th>Số sao</th><th>Ngày</th><th>Nội dung</th><th>Thao tác</th></tr>
+                    </thead>
+                    <tbody id="review-admin-list"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- KHUNG THÊM / SỬA SẢN PHẨM -->
+    <dialog id="product-dialog">
+        <form id="product-form">
+            <h3 id="product-dialog-title">Thêm sản phẩm</h3>
+
+            <label>Tên sản phẩm
+                <input name="name" required maxlength="80">
+            </label>
+            <label>Loại quà
+                <select name="category">
+                    <option value="personalized">Quà cá nhân hóa</option>
+                    <option value="souvenir">Đồ lưu niệm</option>
+                    <option value="decoration">Quà trang trí</option>
+                    <option value="memory">Quà kỷ niệm</option>
+                </select>
+            </label>
+            <label>Giá bán (đồng)
+                <input name="price" type="text" inputmode="numeric" required placeholder="Ví dụ: 142.000">
+            </label>
+            <label>Link ảnh
+                <input name="image" required placeholder="https://... hoặc images/ten-anh.jpg">
+                <small>Địa chỉ của ảnh trên mạng, hoặc tên file trong thư mục images</small>
+            </label>
+            <label>Nhãn trên ảnh (không bắt buộc)
+                <input name="badge" maxlength="20" placeholder="Ví dụ: Mới">
+            </label>
+            <label>Mô tả
+                <textarea name="description" rows="3" required maxlength="200"></textarea>
+            </label>
+
+            <div class="dialog-actions">
+                <button type="button" class="btn" id="cancel-product">Hủy</button>
+                <button type="submit" class="btn btn-primary">Lưu sản phẩm</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer class="admin-footer">
+        Góc Quà Lưu Niệm © 2026
+    </footer>
+
+    <script type="module" src="./admin.js"></script>
+    <script type="module" src="./js/admin-reviews.js"></script>
+</body>
+</html>
