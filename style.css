@@ -4042,9 +4042,7 @@ body { padding-bottom: 108px; }   /* bỏ dải trắng */
 .ship-promo { padding: 10px 14px; margin-bottom: 10px; }
 .cart-footer { padding-bottom: 16px; }
 .cart-footer .cart-note { display: none; }
-footer {
-  position: static !important;
-}
+
 /* XÓA TÀI KHOẢN */
 #account-delete { margin-top: 16px; text-align: center; }
 .delete-account-link {
